@@ -1,101 +1,122 @@
-import Image from "next/image";
+'use client';
+
+import React, { useState, useCallback } from 'react';
+import { MdAutoFixHigh } from 'react-icons/md';
+import { PreviewPanel } from '@/components/PreviewPanel';
+import { EditorPanel } from '@/components/EditorPanel';
+import { ThemeSelector } from '@/components/ThemeSelector';
+import { ThemeName, themes } from '@/types/theme';
+
+type PreviewMode = 'mobile' | 'desktop';
 
 export default function Home() {
-  return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+  const [content, setContent] = useState<string>('');
+  const [currentTheme, setCurrentTheme] = useState<ThemeName>('deepsea');
+  const [previewMode, setPreviewMode] = useState<PreviewMode>('mobile');
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  const theme = themes[currentTheme];
+
+  const handleContentChange = useCallback((newContent: string) => {
+    setContent(newContent);
+  }, []);
+
+  const handleCopySuccess = useCallback(() => {
+    // 复制成功后的回调
+    console.log('已复制到剪贴板');
+  }, []);
+
+  return (
+    <div style={{
+      height: '100vh',
+      backgroundColor: '#0c0a09',
+      display: 'flex',
+      flexDirection: 'column',
+      overflow: 'hidden',
+    }}>
+      {/* 顶部导航栏 */}
+      <header style={{
+        backgroundColor: '#1c1917',
+        borderBottom: '1px solid #292524',
+        padding: '12px 24px',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+      }}>
+        {/* Logo */}
+        <div style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '12px',
+        }}>
+          <div style={{
+            width: '36px',
+            height: '36px',
+            borderRadius: '10px',
+            backgroundColor: theme.colors.primary,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}>
+            <MdAutoFixHigh size={20} color="#0c0a09" />
+          </div>
+          <div>
+            <h1 style={{
+              fontSize: '18px',
+              fontWeight: 600,
+              color: '#fafaf9',
+              margin: 0,
+              lineHeight: 1.2,
+            }}>
+              文档转公众号排版
+            </h1>
+            <p style={{
+              fontSize: '12px',
+              color: '#a8a29e',
+              margin: 0,
+              lineHeight: 1.2,
+            }}>
+              飞书文档 → 微信公众号
+            </p>
+          </div>
+        </div>
+
+        {/* 主题选择器 */}
+        <ThemeSelector
+          currentTheme={currentTheme}
+          onThemeChange={setCurrentTheme}
+        />
+      </header>
+
+      {/* 主内容区 - 左右双栏 */}
+      <main style={{
+        flex: 1,
+        display: 'flex',
+        flexDirection: 'row',
+        gap: '1px',
+        backgroundColor: '#292524',
+        overflow: 'hidden',
+        minHeight: 0,
+      }}>
+        {/* 左侧：预览面板 */}
+        <div style={{ flex: 1, minWidth: 0, minHeight: 0, overflow: 'hidden' }}>
+          <PreviewPanel
+            content={content}
+            theme={theme}
+            mode={previewMode}
+            onModeChange={setPreviewMode}
+          />
+        </div>
+
+        {/* 右侧：编辑器面板 */}
+        <div style={{ flex: 1, minWidth: 0, minHeight: 0, overflow: 'hidden' }}>
+          <EditorPanel
+            value={content}
+            onChange={handleContentChange}
+            theme={theme}
+            onCopySuccess={handleCopySuccess}
+          />
         </div>
       </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
     </div>
   );
 }

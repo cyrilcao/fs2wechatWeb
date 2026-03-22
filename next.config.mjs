@@ -1,4 +1,80 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {};
+const nextConfig = {
+  images: {
+    domains: [
+      // 飞书图片域名
+      'internal-api-drive-stream.feishu.cn',
+      'internal-api-drive-stream.larksuite.com',
+      'sf3-cn.feishucdn.com',
+      'sf3-ttcdn-tos.pstatp.com',
+      'p1-tt.byteimg.com',
+      'p2-tt.byteimg.com',
+      'p3-tt.byteimg.com',
+      'p4-tt.byteimg.com',
+      'p5-tt.byteimg.com',
+      'p6-tt.byteimg.com',
+      'p7-tt.byteimg.com',
+      'p8-tt.byteimg.com',
+      'p9-tt.byteimg.com',
+      'p1-tt.byteimg.com',
+      'p2-tt.byteimg.com',
+      'p3-tt.byteimg.com',
+      'p4-tt.byteimg.com',
+      'p5-tt.byteimg.com',
+      'p6-tt.byteimg.com',
+      'p7-tt.byteimg.com',
+      'p8-tt.byteimg.com',
+      'p9-tt.byteimg.com',
+      'p1-juejin.byteimg.com',
+      'p2-juejin.byteimg.com',
+      'p3-juejin.byteimg.com',
+      'p4-juejin.byteimg.com',
+      'p5-juejin.byteimg.com',
+      'p6-juejin.byteimg.com',
+      'p7-juejin.byteimg.com',
+      'p8-juejin.byteimg.com',
+      'p9-juejin.byteimg.com',
+      'p1-juejin.byteimg.com',
+      'p2-juejin.byteimg.com',
+      'p3-juejin.byteimg.com',
+      'p4-juejin.byteimg.com',
+      'p5-juejin.byteimg.com',
+      'p6-juejin.byteimg.com',
+      'p7-juejin.byteimg.com',
+      'p8-juejin.byteimg.com',
+      'p9-juejin.byteimg.com',
+      'tos-cn-beijing.volces.com',
+      'tos-cn-shanghai.volces.com',
+      'tos-cn-guangzhou.volces.com',
+    ],
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: '**.feishu.cn',
+      },
+      {
+        protocol: 'https',
+        hostname: '**.larksuite.com',
+      },
+      {
+        protocol: 'https',
+        hostname: '**.feishucdn.com',
+      },
+      {
+        protocol: 'https',
+        hostname: '**.byteimg.com',
+      },
+      {
+        protocol: 'https',
+        hostname: '**.pstatp.com',
+      },
+      {
+        protocol: 'https',
+        hostname: '**.volces.com',
+      },
+    ],
+  },
+  reactStrictMode: true,
+};
 
 export default nextConfig;

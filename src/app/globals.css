@@ -3,21 +3,168 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0c0a09;
+  --foreground: #fafaf9;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1c1917;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #44403c;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #57534e;
+}
+
+/* react-md-editor 深色主题覆盖 */
+.w-md-editor {
+  background-color: #0c0a09 !important;
+  color: #fafaf9 !important;
+  height: 100% !important;
+  display: flex;
+  flex-direction: column;
+}
+
+.w-md-editor-content {
+  flex: 1;
+  overflow: auto !important;
+}
+
+.w-md-editor-text-pre,
+.w-md-editor-text-input,
+.w-md-editor-text > .w-md-editor-text-pre {
+  background-color: #0c0a09 !important;
+  color: #fafaf9 !important;
+}
+
+/* 编辑器输入区域文字颜色 */
+.w-md-editor-text-input {
+  color: #fafaf9 !important;
+  caret-color: #fafaf9 !important;
+}
+
+/* CodeMirror 样式覆盖 */
+.cm-editor {
+  background-color: #0c0a09 !important;
+}
+
+.cm-editor .cm-content {
+  color: #fafaf9 !important;
+  background-color: #0c0a09 !important;
+}
+
+.cm-editor .cm-line {
+  color: #fafaf9 !important;
+}
+
+.cm-editor .cm-gutters {
+  background-color: #1c1917 !important;
+  color: #a8a29e !important;
+  border-right: 1px solid #292524 !important;
+}
+
+.cm-editor .cm-activeLineGutter {
+  background-color: #292524 !important;
+}
+
+.cm-editor .cm-activeLine {
+  background-color: rgba(41, 37, 36, 0.5) !important;
+}
+
+/* 编辑器 textarea 样式 */
+.w-md-editor-text textarea {
+  color: #fafaf9 !important;
+  background-color: transparent !important;
+  caret-color: #fafaf9 !important;
+}
+
+.w-md-editor-toolbar {
+  background-color: #1c1917 !important;
+  border-bottom: 1px solid #292524 !important;
+}
+
+.w-md-editor-toolbar li > button {
+  color: #a8a29e !important;
+}
+
+.w-md-editor-toolbar li > button:hover {
+  color: #fafaf9 !important;
+  background-color: #292524 !important;
+}
+
+.w-md-editor-content {
+  background-color: #0c0a09 !important;
+}
+
+.w-md-editor-preview {
+  background-color: #0c0a09 !important;
+  border-left: 1px solid #292524 !important;
+}
+
+.w-md-editor-preview .wmde-markdown {
+  background-color: #0c0a09 !important;
+  color: #fafaf9 !important;
+}
+
+/* 代码高亮样式覆盖 */
+.wmde-markdown code {
+  background-color: #1c1917 !important;
+  color: #0ea5e9 !important;
+}
+
+.wmde-markdown pre {
+  background-color: #1c1917 !important;
+}
+
+/* 选中文字样式 */
+::selection {
+  background-color: rgba(14, 165, 233, 0.3);
+  color: #fafaf9;
+}
+
+/* 焦点样式 */
+*:focus-visible {
+  outline: 2px solid #0ea5e9;
+  outline-offset: 2px;
+}
+
+/* 按钮基础样式重置 */
+button {
+  font-family: inherit;
+}
+
+/* 防止图片拖拽 */
+img {
+  -webkit-user-drag: none;
+  user-select: none;
 }
 
 @layer utilities {
